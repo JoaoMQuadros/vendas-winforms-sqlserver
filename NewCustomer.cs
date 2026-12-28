@@ -26,7 +26,7 @@ namespace Navegation
         {
             if (txtCustomerName.Text == "")
             {
-                MessageBox.Show("Please enter a name.");
+                MessageBox.Show("Digite o nome do cliente.");
                 return false;
             }
             else
@@ -160,7 +160,7 @@ namespace Navegation
 
                             //Exibe o número do pedido.
                             this.orderID = (int)sqlCommand.Parameters["@RC"].Value;
-                            MessageBox.Show("Número do pedido" + this.orderID + " foi submetido.");
+                            MessageBox.Show("Número do pedido: " + this.orderID + " foi submetido.");
                         }
                         catch
                         {

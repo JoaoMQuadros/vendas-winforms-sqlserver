@@ -8,7 +8,6 @@ using System.Text;
 using System.Threading.Tasks;
 using System.Windows.Forms;
 using System.Data.SqlClient;
-using System.Text.RegularExpressions;
 
 namespace Navegation
 {
@@ -31,18 +30,15 @@ namespace Navegation
                 return false;
             }
 
-            // Verifica se há caracteres diferentes de números inteiros.
-            else if (Regex.IsMatch(txtOrderID.Text, @"^\D*$"))
+            // Só aceita um número inteiro
+            else if (!Int32.TryParse(txtOrderID.Text, out parsedOrderID))
             {
-                //Mostra mensagem e limpa entrada.
-                MessageBox.Show("O ID do cliente deve conter apenas números.");
+                MessageBox.Show("O ID do pedido deve conter apenas números.");
                 txtOrderID.Clear();
                 return false;
             }
             else
             {
-                // Converte o texto da caixa de texto em um número inteiro para enviar ao banco de dados.
-                parsedOrderID = Int32.Parse(txtOrderID.Text);
                 return true;
             }
         }
